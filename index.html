@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step Flow Demo</title>
+<style>
+body{font-family:Arial;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh}
+.box{text-align:center}
+button{padding:14px 28px;font-size:18px;border:0;border-radius:8px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2 id="title">Step 1</h2>
+  <p id="content">Content A</p>
+  <button onclick="next()">Continue</button>
+</div>
+
+<script>
+const steps = [
+  {t:"https://removedidentification.com/sx5yb8e3z8?key=38d1b1203652866e4c433aeca79e0589"},
+  {t:"https://removedidentification.com/m3iybc1fa0?key=6182522e7ccbd78aa074c9a1f63bb622"},
+  {t:"https://removedidentification.com/jkc4277s?key=2d41648763639c53f9755b9049e263a7"},
+  {t:"https://removedidentification.com/zp3fi81ucp?key=89d83cfd332e552cbb31495a557a4e30"},
+  {t:"https://removedidentification.com/hdqykrsb?key=a1db151047628b0878ee4ab8ed5b90ac"},
+];
+
+let i = 0;
+history.replaceState({i}, "");
+
+function render(){
+  document.getElementById('title').innerText = steps[i].t;
+  document.getElementById('content').innerText = steps[i].c;
+}
+
+function next(){
+  if(i < steps.length-1){
+    i++;
+    history.pushState({i}, "");
+    render();
+  }
+}
+
+window.onpopstate = (e)=>{
+  if(e.state && typeof e.state.i === "number"){
+    i = e.state.i;
+    render();
+  }
+};
+</script>
+</body>
+</html>
